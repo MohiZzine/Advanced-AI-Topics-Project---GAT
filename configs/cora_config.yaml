@@ -1,0 +1,86 @@
+# GAT Configuration for Cora Dataset
+# Based on: Veličković et al., "Graph Attention Networks", ICLR 2018
+
+# =============================================================================
+# MODEL ARCHITECTURE
+# =============================================================================
+model:
+  # Number of attention heads per layer
+  # Layer 1: 8 heads (concatenated), Layer 2: 1 head (averaged)
+  num_heads: [8, 1]
+  
+  # Output features per attention head per layer
+  # 8 features × 8 heads = 64 features after layer 1
+  hidden_features: [8, 7]  # 7 = number of classes in Cora
+  
+  # Whether to concatenate (True) or average (False) attention head outputs
+  concat_heads: [True, False]
+  
+  # Dropout probability (applied to input features and attention coefficients)
+  dropout_rate: 0.6
+  
+  # Negative slope for LeakyReLU in attention computation
+  leaky_relu_slope: 0.2
+  
+  # Whether to add residual/skip connections
+  use_residual: False
+  
+  # Whether to include bias terms
+  use_bias: True
+
+# =============================================================================
+# DATASET CONFIGURATION
+# =============================================================================
+dataset:
+  name: "cora"
+  
+  # Standard Planetoid splits
+  num_train: 140
+  num_val: 500
+  num_test: 1000
+  
+  # Cora statistics (for reference)
+  num_nodes: 2708
+  num_features: 1433
+  num_classes: 7
+  num_edges: 5429
+
+# =============================================================================
+# TRAINING CONFIGURATION
+# =============================================================================
+training:
+  # Optimizer settings (Adam)
+  learning_rate: 0.005
+  weight_decay: 0.0005  # L2 regularization (5e-4 as in paper)
+  
+  # Training duration
+  max_epochs: 1000
+  
+  # Early stopping
+  patience: 100  # Stop if no improvement for this many epochs
+  min_improvement: 0.0001
+  
+  # Logging
+  log_interval: 50  # Print stats every N epochs
+  
+  # Device
+  device: "auto"  # "auto", "cuda", or "cpu"
+
+# =============================================================================
+# EXPERIMENT SETTINGS
+# =============================================================================
+experiment:
+  # Random seed for reproducibility
+  seed: 42
+  
+  # Number of runs for statistical significance
+  num_runs: 10
+  
+  # Save paths
+  checkpoint_dir: "checkpoints"
+  output_dir: "outputs"
+  
+  # What to save
+  save_best_model: True
+  save_training_curves: True
+  save_attention_weights: False  # Set True for visualization
