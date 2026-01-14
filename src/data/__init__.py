@@ -1,8 +1,18 @@
-# Location: src/data/__init__.py
-"""
-Data loading utilities for graph neural network experiments.
-"""
+# Data loaders
+from .dataset_loader import (
+    GraphData,
+    load_dataset,
+    load_cora,
+    load_citeseer,
+    load_pubmed,
+    DATASET_INFO
+)
 
-from .cora_loader import CoraDataset, load_cora_data, GraphData
-
-__all__ = ['CoraDataset', 'load_cora_data', 'GraphData']
+__all__ = [
+    'GraphData',
+    'load_dataset',
+    'load_cora',
+    'load_citeseer',
+    'load_pubmed',
+    'DATASET_INFO'
+]
